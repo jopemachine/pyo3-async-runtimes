@@ -624,8 +624,7 @@ pub fn join_pending_shutdown(py: Python<'_>) -> bool {
 
     if let Some(thread) = thread {
         // Release GIL while blocking on thread join
-        #[allow(deprecated)] // py.allow_threads is deprecated but detach doesn't fit our use case
-        py.allow_threads(|| {
+        py.detach(|| {
             let _ = thread.join();
         });
         true
